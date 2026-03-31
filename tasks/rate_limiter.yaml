@@ -1,0 +1,27 @@
+id: rate_limiter
+name: Rate Limiter
+difficulty: medium
+category: system-design
+tags: [design, time]
+prompt: |
+  Implement a class `RateLimiter` that limits function calls to at most
+  `max_calls` within a sliding window of `window_seconds`.
+
+  Interface:
+    - `__init__(self, max_calls: int, window_seconds: float)`
+    - `allow(self) -> bool`: Returns True if the call is allowed, False otherwise.
+
+  Use `time.time()` for timestamps. The rate limiter should use a sliding
+  window approach (not fixed windows).
+grading:
+  type: unit_test
+  timeout_seconds: 15
+  test_cases:
+    - input: |
+        r = RateLimiter(2, 1.0); results = [r.allow(), r.allow(), r.allow()]; results
+      expected: "[True, True, False]"
+      description: "Basic rate limiting"
+    - input: |
+        import time; r = RateLimiter(1, 0.1); a = r.allow(); time.sleep(0.15); b = r.allow(); [a, b]
+      expected: "[True, True]"
+      description: "Window expiry"

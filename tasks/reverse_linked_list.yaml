@@ -1,0 +1,28 @@
+id: reverse_linked_list
+name: Reverse Linked List
+difficulty: easy
+category: data-structures
+tags: [linked-list, recursion]
+prompt: |
+  Define a class `ListNode` with attributes `val` (int) and `next` (ListNode or None).
+  Write a function `reverse_list(head)` that reverses a singly linked list
+  and returns the new head. Use an iterative approach.
+
+  Helper for testing: also write `list_to_array(head)` that converts
+  a linked list to a Python list, and `array_to_list(arr)` that converts
+  a Python list to a linked list.
+grading:
+  type: unit_test
+  timeout_seconds: 10
+  test_cases:
+    - input: "list_to_array(reverse_list(array_to_list([1, 2, 3, 4, 5])))"
+      expected: "[5, 4, 3, 2, 1]"
+    - input: "list_to_array(reverse_list(array_to_list([1, 2])))"
+      expected: "[2, 1]"
+    - input: "list_to_array(reverse_list(array_to_list([])))"
+      expected: "[]"
+    - input: "list_to_array(reverse_list(array_to_list([42])))"
+      expected: "[42]"
+      description: "Single element"
+  structural_checks:
+    - no_builtin_sort: true

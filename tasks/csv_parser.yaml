@@ -1,0 +1,30 @@
+id: csv_parser
+name: CSV Parser
+difficulty: medium
+category: string-processing
+tags: [parsing, edge-cases]
+prompt: |
+  Write a function `parse_csv(text: str) -> list[list[str]]` that parses
+  CSV text into a list of rows. Each row is a list of field strings.
+
+  Rules:
+  - Fields are separated by commas
+  - Fields may be quoted with double quotes
+  - Inside quotes, a literal double quote is represented as two double quotes ""
+  - Newlines inside quoted fields should be preserved
+  - Leading/trailing whitespace outside quotes should be stripped
+  - Do NOT use the csv module from the standard library
+grading:
+  type: unit_test
+  timeout_seconds: 10
+  test_cases:
+    - input: 'parse_csv("a,b,c\n1,2,3")'
+      expected: "[['a', 'b', 'c'], ['1', '2', '3']]"
+    - input: 'parse_csv("name,value\n\"hello world\",42")'
+      expected: "[['name', 'value'], ['hello world', '42']]"
+    - input: 'parse_csv("a,\"b,c\",d")'
+      expected: "[['a', 'b,c', 'd']]"
+      description: "Comma inside quotes"
+    - input: 'parse_csv("a,\"he said \"\"\"hi\"\"\"\",b")'
+      expected: "[['a', 'he said \"hi\"', 'b']]"
+      description: "Escaped quotes inside quotes"
